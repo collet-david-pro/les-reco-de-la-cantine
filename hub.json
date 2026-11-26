@@ -1,0 +1,22 @@
+{
+  "titre": "Les reco de la cantine",
+  "accroche": "Un site privé où une bande d'amis se recommande films, séries, livres, jeux vidéo, vidéos et musiques.",
+  "univers": "perso",
+  "categorie": "Loisirs",
+  "statut": "en-production",
+  "debut": "2026-10",
+  "couverture": "docs/captures/bureau-liste.jpg",
+  "captures": [
+    { "src": "docs/captures/mobile-accueil.jpg", "legende": "Fil « Quoi de neuf » sur téléphone" },
+    { "src": "docs/captures/mobile-fiche.jpg", "legende": "Fiche d'un album" },
+    { "src": "docs/captures/mobile-avis.jpg", "legende": "Statut, note et avis du groupe" },
+    { "src": "docs/captures/mobile-recherche.jpg", "legende": "Recherche d'un livre" },
+    { "src": "docs/captures/mobile-hasard.jpg", "legende": "Tirage au sort dans sa liste" },
+    { "src": "docs/captures/bureau-fiche.jpg", "legende": "Fiche d'un livre sur ordinateur" }
+  ],
+  "ia": {
+    "outils": ["Claude Code"],
+    "role": "généré",
+    "note": "Conçu et codé par Claude Code. David a défini le besoin, testé en conditions réelles sur son serveur et validé chaque étape. Le site lui-même n'utilise aucune intelligence artificielle."
+  }
+}

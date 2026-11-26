@@ -4,15 +4,14 @@
 
 # Les reco de la cantine
 
-**Le site privé où votre bande d'amis se recommande films, séries, livres, jeux vidéo, vidéos et musiques.**
+<!-- hub:accroche -->
+Un site privé où une bande d'amis se recommande films, séries, livres, jeux vidéo, vidéos et musiques.
+<!-- /hub:accroche -->
 
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
 ![MySQL / MariaDB / SQLite](https://img.shields.io/badge/base-MySQL%20%7C%20MariaDB%20%7C%20SQLite-C2410C)
 ![Sans build](https://img.shields.io/badge/installation-sans%20build%20ni%20composer-2B2622)
 ![PWA](https://img.shields.io/badge/mobile-installable%20(PWA)-15803D)
-![Licence MIT](https://img.shields.io/badge/licence-MIT-1D4ED8)
-
-[Fonctionnalités](#-ce-que-ça-fait) · [Tutoriel d'installation](#-tutoriel--installer-le-site-en-15-minutes) · [Mise à jour](#-mettre-à-jour) · [Sauvegarde](#-sauvegarder-et-restaurer) · [Dépannage](#-dépannage)
 
 <br>
 
@@ -28,7 +27,17 @@
 
 ---
 
-## 🍲 Ce que ça fait
+## Le problème
+
+<!-- hub:probleme -->
+
+Entre amis, on se conseille sans arrêt un film, une série, un livre ou un album, mais ces recommandations se perdent vite au fil des conversations. On ne sait plus qui a conseillé quoi, qui l'a déjà vu, ni ce que les autres en ont pensé. Les sites grand public mélangent publicité, pistage et recommandations d'algorithmes. Il manquait un endroit simple et privé, installé sur son propre serveur, où la bande garde la trace de ses conseils et en discute.
+
+<!-- /hub:probleme -->
+
+## Fonctionnalités
+
+<!-- hub:fonctionnalites -->
 
 Chacun a **son compte** et **sa liste**. Quand quelqu'un recommande un contenu, toute la bande le voit : on le coche quand on l'a vu, lu, joué ou écouté, on le note et on en discute.
 
@@ -50,8 +59,10 @@ Chacun a **son compte** et **sa liste**. Quand quelqu'un recommande un contenu, 
 **Sans intelligence artificielle** et sans recommandation algorithmique : seulement les conseils des copains.
 Pas de publicité, pas de pistage, vos données restent sur **votre** serveur.
 
+<!-- /hub:fonctionnalites -->
+
 <details>
-<summary><b>🖼️ Plus de captures d'écran</b></summary>
+<summary><b>Plus de captures d'écran</b></summary>
 <br>
 
 | Ajouter | Rechercher | Au hasard | Se connecter |
@@ -65,11 +76,46 @@ Pas de publicité, pas de pistage, vos données restent sur **votre** serveur.
 
 </details>
 
----
+## Stack technique
 
-## 📖 Tutoriel : installer le site en 15 minutes
+<!-- hub:stack -->
 
-Aucune connaissance en programmation n'est nécessaire. Il faut juste savoir envoyer des fichiers sur un serveur.
+- **PHP 8.1 ou plus** : le moteur côté serveur, sans framework ni dépendance (pas de Composer).
+- **MySQL, MariaDB ou SQLite** : la base de données, au choix ; SQLite tient dans un simple fichier.
+- **HTML, CSS et JavaScript** : l'interface, sans outil de construction ; le site reste utilisable sans JavaScript.
+- **PWA (service worker)** : permet d'installer le site comme une appli sur le téléphone.
+- **API publiques** : TMDB, Open Library, Deezer, Steam, IGDB ou RAWG et YouTube remplissent les fiches automatiquement.
+- **Tests maison** : un lanceur en PHP, sans outil à installer, qui vérifie le site sur SQLite et MySQL.
+
+<!-- /hub:stack -->
+
+## Fait avec l'IA
+
+<!-- hub:ia -->
+
+Conçu et codé par Claude (Claude Code). David a défini le besoin, testé en conditions réelles sur son serveur et validé chaque étape. Le site lui-même n'utilise aucune intelligence artificielle : l'IA a seulement servi à le construire.
+
+<!-- /hub:ia -->
+
+## Installation
+
+<!-- hub:installation -->
+
+1. **Prérequis** : un hébergement web avec PHP 8.1 ou plus récent, un accès FTP ou SFTP, et une base MySQL/MariaDB vide (ou SQLite, sans rien à préparer). Une adresse en https:// est conseillée pour installer l'appli sur téléphone.
+2. **Télécharger** le fichier `cantine-vX.Y.Z.zip` sur la [page des releases](https://github.com/collet-david-pro/les-reco-de-la-cantine/releases/latest), puis le décompresser.
+3. **Envoyer** le contenu du dossier sur le serveur, à la racine du site ou dans un sous-dossier.
+4. **Lancer l'installeur** en ouvrant `https://votre-site/install.php` : il vérifie le serveur, configure la base et crée le compte administrateur. Supprimer ensuite `install.php`.
+5. **Protéger le dossier `data/`** : sous Apache, rien à faire ; sous nginx, ajouter la règle fournie. Vérifier dans *Administration › Diagnostic*.
+6. **Brancher les recherches** (facultatif) : coller une clé TMDB pour les films et séries, et des identifiants IGDB pour les jeux console, dans *Administration › Réglages*.
+7. **Inviter les amis** : créer leurs comptes dans *Administration › Membres*.
+
+Le tutoriel détaillé, avec captures d'écran, se trouve dans le README complet du dépôt.
+
+<!-- /hub:installation -->
+
+## Tutoriel d'installation détaillé
+
+Installer le site prend environ 15 minutes. Aucune connaissance en programmation n'est nécessaire : il faut juste savoir envoyer des fichiers sur un serveur.
 
 ### Étape 0 — Vérifier que vous avez tout
 
@@ -84,7 +130,7 @@ Aucune connaissance en programmation n'est nécessaire. Il faut juste savoir env
 
 ### Étape 1 — Télécharger le site
 
-Sur la page [**Releases**](../../releases/latest), téléchargez le fichier **`cantine-vX.Y.Z.zip`** (et non « Source code »).
+Sur la page [Releases du dépôt](https://github.com/collet-david-pro/les-reco-de-la-cantine/releases/latest), téléchargez le fichier **`cantine-vX.Y.Z.zip`** (et non « Source code »).
 Décompressez-le : vous obtenez un dossier `les-reco-de-la-cantine/`.
 
 ### Étape 2 — Envoyer les fichiers sur le serveur
@@ -124,7 +170,7 @@ Ensuite, **supprimez le fichier `install.php`** du serveur (il est verrouillé, 
 ⚠️ Le dossier `data/` contient la configuration, la base SQLite éventuelle, les journaux et les sauvegardes. Il **ne doit jamais être lisible depuis le web**.
 
 - **Serveur Apache** (la majorité des hébergements mutualisés) : rien à faire, les fichiers `.htaccess` fournis s'en chargent.
-- **Serveur nginx** (VPS, YunoHost…) : nginx ignore les `.htaccess`. Ajoutez la règle donnée dans [Configuration du serveur web](#-configuration-du-serveur-web).
+- **Serveur nginx** (VPS, YunoHost…) : nginx ignore les `.htaccess`. Ajoutez la règle donnée plus bas dans la section « Configuration du serveur web ».
 
 **Vérifiez dans tous les cas** : connectez-vous, allez dans **Administration › Diagnostic** et regardez la ligne *« Dossier data/ protégé du web »*. Elle doit être verte.
 Vous pouvez aussi ouvrir `https://votre-site/data/.probe` : vous devez obtenir une erreur (403 ou 404), pas une page qui affiche `cantine-probe`.
@@ -143,7 +189,7 @@ Sans rien configurer, la recherche fonctionne déjà pour :
 | 🎮 Jeux console | IGDB (conseillé) ou RAWG | facultative, gratuite |
 
 <details>
-<summary><b>🎬 Obtenir la clé TMDB (films et séries) — conseillé</b></summary>
+<summary><b>Obtenir la clé TMDB (films et séries) — conseillé</b></summary>
 
 1. Créez un compte sur [themoviedb.org](https://www.themoviedb.org/signup) et confirmez votre e-mail.
 2. Allez dans votre profil › **Paramètres › API**, puis demandez une clé pour un usage **personnel**.
@@ -153,7 +199,7 @@ Sans rien configurer, la recherche fonctionne déjà pour :
 </details>
 
 <details>
-<summary><b>🎮 Trouver aussi les jeux console avec IGDB — facultatif</b></summary>
+<summary><b>Trouver aussi les jeux console avec IGDB — facultatif</b></summary>
 
 Par défaut, les jeux sont cherchés sur **Steam** (jeux PC). Pour les jeux Nintendo, PlayStation, Xbox…, branchez **IGDB** (la base de jeux de Twitch, gratuite) :
 
@@ -191,27 +237,25 @@ Sur téléphone, chacun voit un encart **« Installez l'appli »** sur l'accueil
 L'icône de la cantine rejoint alors les autres applis, et le site s'ouvre en plein écran.
 L'encart disparaît une fois l'appli installée (ou pendant 30 jours après « Plus tard »).
 
-### 🧪 Envie d'essayer avant d'inviter tout le monde ?
+### Envie d'essayer avant d'inviter tout le monde ?
 
 **Administration › Données de démonstration › Charger** : 4 faux membres et une vingtaine de contenus apparaissent, avec des notes et des commentaires.
 Quand vous avez fini : **Supprimer les données de démo**, et vos vraies données restent intactes.
 
 ---
 
-## 🏠 Cas particulier : YunoHost
+## Cas particulier : YunoHost
 
 Le site s'installe très bien sur un serveur [YunoHost](https://yunohost.org/) avec l'application **My Webapp** :
 
 1. Dans l'administration YunoHost, installez **My Webapp** sur le domaine et le chemin de votre choix, avec **PHP** et une base **MySQL** activés.
 2. Récupérez l'accès SFTP et les identifiants de la base dans les informations de l'application.
-3. Envoyez les fichiers dans le dossier `www/` de l'application, puis suivez le tutoriel à partir de l'[étape 3](#étape-3--lancer-linstalleur).
-4. YunoHost utilise **nginx** : ne sautez pas l'[étape 4](#étape-4--protéger-le-dossier-des-données). Ajoutez la règle nginx de la section suivante à la configuration du site (accès SSH nécessaire), puis vérifiez le *Diagnostic*.
+3. Envoyez les fichiers dans le dossier `www/` de l'application, puis suivez le tutoriel d'installation à partir de l'étape 3 (« Lancer l'installeur »).
+4. YunoHost utilise **nginx** : ne sautez pas l'étape 4 (« Protéger le dossier des données »). Ajoutez la règle nginx de la section suivante à la configuration du site (accès SSH nécessaire), puis vérifiez le *Diagnostic*.
 
 > Les écrans et les chemins exacts peuvent varier selon la version de YunoHost et de My Webapp.
 
----
-
-## 🔄 Mettre à jour
+## Mettre à jour
 
 🔔 **Pas besoin de surveiller GitHub** : quand une nouvelle version sort, un bandeau apparaît pour les administrateurs.
 *Administration › Mises à jour* affiche alors les nouveautés, la marche à suivre et le lien de téléchargement.
@@ -221,7 +265,7 @@ La marche à suivre tient en 6 étapes (5 minutes) :
 
 1. 💾 **Sauvegarde** : *Administration › Sauvegarde › Télécharger une sauvegarde*.
 2. 🚧 **Maintenance** : *Administration › Activer la maintenance* (vos amis voient une page d'attente).
-3. 📦 **Téléchargement** de `cantine-vX.Y.Z.zip` depuis la [dernière release](../../releases/latest).
+3. 📦 **Téléchargement** de `cantine-vX.Y.Z.zip` depuis la [dernière release](https://github.com/collet-david-pro/les-reco-de-la-cantine/releases/latest).
 4. ⬆️ **Envoi des fichiers par-dessus les anciens** (choisissez « Écraser »), sans toucher au dossier `data/`. Supprimez ensuite `install.php`.
 5. 🗄️ **Base de données** : si le site affiche « Mise à jour de la base nécessaire », cliquez sur **Mettre à jour la base**.
 6. 🍽️ **Réouverture** : *Administration › Rouvrir le site*.
@@ -232,7 +276,7 @@ Le [`CHANGELOG.md`](CHANGELOG.md) indique pour chaque version si une mise à jou
 
 > 🕵️ **Vie privée** : pour savoir si une nouvelle version existe, le serveur interroge GitHub au plus une fois par jour (seulement quand un administrateur ouvre le tableau de bord). Aucune donnée du site n'est envoyée. Pour désactiver : `'check_updates' => false` dans `data/config.php`.
 
-## 💾 Sauvegarder et restaurer
+## Sauvegarder et restaurer
 
 Tout se passe dans **Administration › Sauvegarde** :
 
@@ -242,7 +286,7 @@ Tout se passe dans **Administration › Sauvegarde** :
   La restauration se fait d'un bloc (tout ou rien), précédée d'une **sauvegarde de sécurité** automatique de l'état actuel.
 - **Portable** : une sauvegarde MySQL se restaure sous SQLite et inversement ; une sauvegarde d'une ancienne version se restaure sur une version plus récente. Pratique pour déménager !
 
-## 🌐 Configuration du serveur web
+## Configuration du serveur web
 
 Le site fonctionne même quand **tout le dossier** est servi tel quel (cas de la plupart des hébergements).
 Les dossiers internes (`app/`, `migrations/`, `data/`) sont protégés de trois façons : fichiers `.htaccess`, règle nginx ci-dessous, et une garde PHP en tête de chaque fichier de code.
@@ -271,7 +315,7 @@ location = /sw.js { add_header Cache-Control "no-cache"; }
 Site dans un sous-dossier ? Préfixez les chemins : `^/cantine/(app|migrations|data|tests|tools)/`.
 
 <details>
-<summary><b>⚙️ Options avancées de <code>data/config.php</code></b></summary>
+<summary><b>Options avancées de <code>data/config.php</code></b></summary>
 <br>
 
 | Option | Rôle |
@@ -285,7 +329,7 @@ Site dans un sous-dossier ? Préfixez les chemins : `^/cantine/(app|migrations|d
 
 </details>
 
-## 🩺 Dépannage
+## Dépannage
 
 | Symptôme | Solution |
 |---|---|
@@ -293,9 +337,9 @@ Site dans un sous-dossier ? Préfixez les chemins : `^/cantine/(app|migrations|d
 | « La base de données est injoignable » | Vérifiez les identifiants dans `data/config.php` et que MySQL tourne. |
 | « Le formulaire a expiré » | La page est restée ouverte longtemps : rechargez-la. |
 | La recherche de films ne donne rien | Clé TMDB absente ou refusée : *Réglages › Tester la clé TMDB*. Vérifiez aussi le réseau sortant dans *Diagnostic*. |
-| Un jeu console est introuvable | Par défaut les jeux viennent de Steam (PC). Ajoutez des identifiants IGDB (étape 5) ou faites un ajout manuel. |
+| Un jeu console est introuvable | Par défaut les jeux viennent de Steam (PC). Ajoutez des identifiants IGDB (étape 5 du tutoriel) ou faites un ajout manuel. |
 | Pas de bouton « Installer l'appli » | Il n'apparaît que sur téléphone, si l'appli n'est pas déjà installée et si le site est en `https://`. Sinon : menu du navigateur › *Ajouter à l'écran d'accueil*. |
-| Alerte rouge « data/ lisible depuis le web » | Apache : vérifiez que les `.htaccess` sont pris en compte. nginx : ajoutez les règles ci-dessus. |
+| Alerte rouge « data/ lisible depuis le web » | Apache : vérifiez que les `.htaccess` sont pris en compte. nginx : ajoutez les règles de la section « Configuration du serveur web ». |
 | L'appli ne s'installe pas sur le téléphone | Le site doit être en `https://`. |
 | « Trop de tentatives » à la connexion | Après 5 échecs en 15 minutes, l'attente augmente (jusqu'à 15 min). Patientez, ou faites réinitialiser le mot de passe. |
 | Fichier de sauvegarde « trop volumineux » | Augmentez `upload_max_filesize` et `post_max_size` dans la configuration PHP (les limites actuelles sont affichées sur la page). |
@@ -329,7 +373,7 @@ return [
 
 ---
 
-## 👩‍💻 Pour les développeurs
+## Pour les développeurs
 
 **Lancer le site en local** (seul PHP est nécessaire) :
 
@@ -344,7 +388,7 @@ Le petit routeur `tools/dev-router.php` remplace les `.htaccess`, que le serveur
 
 **Organisation du code**
 
-```
+```text
 index.php            contrôleur frontal (toutes les pages : index.php?route=…)
 install.php          installeur
 app/
@@ -384,12 +428,12 @@ Les sites installés verront la nouvelle version dans les 24 heures.
 
 **Une faille de sécurité ?** Merci de ne pas ouvrir de ticket public : utilisez l'onglet **Security › Report a vulnerability** du dépôt.
 
----
-
-## 🙏 Crédits
+## Crédits
 
 - Films et séries : [TMDB](https://www.themoviedb.org/). *Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.*
 - Disponibilités « Où regarder » : [JustWatch](https://www.justwatch.com/), via TMDB.
 - Livres : [Open Library](https://openlibrary.org/) · Jeux vidéo : [Steam](https://store.steampowered.com/), [IGDB](https://www.igdb.com/), [RAWG](https://rawg.io/) · Musique : [Deezer](https://www.deezer.com/) · Vidéos : YouTube (oEmbed).
 
-Distribué sous [licence MIT](LICENSE). Bon appétit ! 🍽️
+## Licence
+
+MIT — voir [LICENSE](LICENSE). Bon appétit ! 🍽️
